@@ -2,420 +2,724 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stok Barang Gudang KAF</title>
-    <link rel="stylesheet" href="style.css">
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Perpustakaan Digital - PustakaMerah</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff5f5 0%, #fee2e2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(180, 40, 40, 0.2);
+            border: 1px solid rgba(220, 60, 60, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        /* Tombol merah gradien */
+        .btn-primary {
+            background: linear-gradient(105deg, #dc2626, #b91c1c);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #b91c1c, #991b1b);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(185, 28, 28, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #dc2626;
+            color: #b91c1c;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #fee2e2;
+            border-color: #991b1b;
+        }
+
+        .btn-soft {
+            background: #fff0f0;
+            border: none;
+            color: #b91c1c;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .btn-soft:hover {
+            background: #ffe0e0;
+            transform: scale(0.97);
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            background: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .logo-area h1 {
+            color: #b91c1c;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            font-size: 1.8rem;
+        }
+
+        .logo-area span {
+            font-size: 0.75rem;
+            background: #fee2e2;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #991b1b;
+            font-weight: 500;
+        }
+
+        .user-badge {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            background: #fef2f2;
+            padding: 6px 20px;
+            border-radius: 60px;
+        }
+
+        /* Sidebar & Main */
+        .dashboard-layout {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            min-width: 240px;
+            background: white;
+            border-radius: 2rem;
+            padding: 24px 12px;
+            height: fit-content;
+            border: 1px solid #ffd9d9;
+        }
+
+        .main-panel {
+            flex: 4;
+            min-width: 280px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            margin: 6px 0;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #4a2e2e;
+        }
+
+        .menu-item i {
+            width: 28px;
+            font-size: 1.2rem;
+        }
+
+        .menu-item.active {
+            background: #dc2626;
+            color: white;
+            box-shadow: 0 6px 12px rgba(220,38,38,0.2);
+        }
+
+        .menu-item:not(.active):hover {
+            background: #ffe6e6;
+        }
+
+        /* Tabel modern */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 1.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #fef2f2;
+            color: #991b1b;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .data-table td {
+            padding: 12px 12px;
+            border-bottom: 1px solid #ffdbdb;
+            color: #2d1a1a;
+            font-size: 0.9rem;
+        }
+
+        /* Modal modern */
+        .modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-container {
+            background: white;
+            width: 500px;
+            max-width: 90%;
+            border-radius: 2rem;
+            padding: 28px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 1.5px solid #f0c0c0;
+            border-radius: 2rem;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            z-index: 1100;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge-role {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .stats-card {
+            background: #fff5f5;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #ffd9d9;
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 12px; }
+            .navbar-custom { flex-direction: column; gap: 12px; }
+        }
+    </style>
 </head>
 <body>
-
-<img src="gambar.jpg" width="425" height="200">
-
-
-<div class="overlay">
-    <div class="container">
-        <header class="header-kuning">
-            <h1>Stok barang Gudang KAF
-            </h1>
-            <p> untuk mengelola data inventaris dan transaksi pemasukan barang.</p>
-        </header>
-
-        <div class="tab-header">
-            <button class="tab-button active" onclick="showTab('barang')">Manajemen Barang</button>
-            <button class="tab-button" onclick="showTab('pemasukan')">Manajemen Pemasukan</button>
-        </div>
-
-        <div id="tab-barang" class="tab-content">
-            <h2>Data Inventaris Barang</h2>
-            <button class="btn-merah" onclick="toggleForm('form-inventory')">➕ Tambah Barang Baru</button>
-            <div id="form-inventory" class="hidden" style="margin-top: 12px; padding: 12px; border: 1px solid #FFC200; border-radius: 4px;">
-                <h3>Form Barang</h3>
-                <form id="inventory-form">
-                    <input type="hidden" id="inventory-id">
-                    <div class="form-group">
-                        <label for="no">No (Nomor Kolom):</label>
-                        <input type="text" id="no" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="tanggal_masuk">Tanggal Masuk:</label>
-                        <input type="date" id="tanggal_masuk" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="item">Nama Barang:</label>
-                        <input type="text" id="item" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="jumlah">Stok Barang:</label>
-                        <input type="number" id="jumlah" required min="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="keterangan">Keterangan:</label>
-                        <textarea id="keterangan"></textarea>
-                    </div>
-                    <button type="submit" class="btn-merah">Simpan Barang</button>
-                    <button type="button" class="btn-kuning" onclick="resetForm('inventory-form')">Batal</button>
-                </form>
-            </div>
-            
-            <button class="btn-kuning" onclick="exportData('inventory')">Unduh PDF Inventaris</button>
-            <button class="btn-kuning" onclick="shareData('inventory')">Bagikan via WhatsApp</button>
-            <table class="data-table" id="inventory-table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Tgl Masuk</th>
-                        <th>Nama Barang</th>
-                        <th>Stok</th>
-                        <th>Keterangan</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="inventory-list">
-                    </tbody>
-            </table>
-        </div>
-
-        <div id="tab-pemasukan" class="tab-content hidden">
-            <h2>Data Transaksi Pemasukan</h2>
-            <button class="btn-merah" onclick="toggleForm('form-pemasukan')">➕ Tambah Data Pemasukan</button>
-            <div id="form-pemasukan" class="hidden" style="margin-top: 15px; padding: 15px; border: 1px solid #A00000; border-radius: 6px;">
-                <h3>Form Pemasukan Stok</h3>
-                <form id="pemasukan-form">
-                    <input type="hidden" id="pemasukan-id">
-                    <div class="form-group">
-                        <label for="pemasukan_tanggal">Tanggal Transaksi:</label>
-                        <input type="date" id="pemasukan_tanggal" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="pemasukan_item">Nama Barang Masuk:</label>
-                        <select id="pemasukan_item" required>
-                            <option value="">Pilih Barang</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="pemasukan_jumlah">Jumlah Masuk:</label>
-                        <input type="number" id="pemasukan_jumlah" required min="1">
-                    </div>
-                    <div class="form-group">
-                        <label for="pemasukan_keterangan">Keterangan:</label>
-                        <textarea id="pemasukan_keterangan"></textarea>
-                    </div>
-                    <button type="submit" class="btn-merah">Simpan Pemasukan</button>
-                    <button type="button" class="btn-kuning" onclick="resetForm('pemasukan-form')">Batal</button>
-                </form>
-            </div>
-
-            <button class="btn-kuning" onclick="exportData('pemasukan')">Unduh PDF Pemasukan</button>
-            <button class="btn-kuning" onclick="shareData('pemasukan')">Bagikan via WhatsApp</button>
-            <table class="data-table" id="pemasukan-table">
-                <thead>
-                    <tr>
-                        <th>Tgl Transaksi</th>
-                        <th>Nama Barang</th>
-                        <th>Jumlah Masuk</th>
-                        <th>Keterangan</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="pemasukan-list">
-                    </tbody>
-            </table>
-        </div>
-    </div>
-</div>
+<div class="app-wrapper" id="appRoot"></div>
 
 <script type="module">
+    // ======================== FIREBASE IMPOR ====================
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
     import { 
-        ambilDaftarInventory, 
-        tambahInventory, 
-        ubahInventory, 
-        hapusInventory, 
-        ambilInventory,
-        ambilDaftarPemasukan,
-        tambahPemasukan,
-        ubahPemasukan,
-        hapusPemasukan,
-        ambilPemasukan
-    } from './main.js';
+        getFirestore, collection, doc, getDocs, getDoc, addDoc, deleteDoc, updateDoc, 
+        query, orderBy, where 
+    } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 
-    // Global state untuk menyimpan data barang yang ada
-    let currentInventoryData = [];
+    const firebaseConfig = {
+        apiKey: "AIzaSyA4efARScuzhAEPHFXlLo6Hz-VR8cXc0pU",
+        authDomain: "insan-cemerlang-ada6b.firebaseapp.com",
+        projectId: "insan-cemerlang-ada6b",
+        storageBucket: "insan-cemerlang-ada6b.firebasestorage.app",
+        messagingSenderId: "1087270227153",
+        appId: "1:1087270227153:web:ae10658d015d84c6b609f0",
+        measurementId: "G-8T590J6KS7"
+    };
+    const appFirebase = initializeApp(firebaseConfig);
+    const db = getFirestore(appFirebase);
 
-    // --- UTILITY FUNCTIONS ---
-
-    window.showTab = function(tabName) {
-        document.querySelectorAll('.tab-content').forEach(tab => {
-            tab.classList.add('hidden');
+    // ======================== FUNGSI INVENTORY (BUKU) =========================
+    async function ambilSemuaBuku() {
+        const q = query(collection(db, "inventory"), orderBy("tanggal_masuk", "desc"));
+        const snap = await getDocs(q);
+        return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    }
+    async function tambahBuku(no, tanggal_masuk, item, jumlah, keterangan) {
+        await addDoc(collection(db, "inventory"), { no, tanggal_masuk, item, jumlah: Number(jumlah), keterangan });
+    }
+    async function hapusBuku(id) {
+        await deleteDoc(doc(db, "inventory", id));
+    }
+    async function ubahBuku(id, no, tanggal_masuk, item, jumlah, keterangan) {
+        await updateDoc(doc(db, "inventory", id), { no, tanggal_masuk, item, jumlah: Number(jumlah), keterangan });
+    }
+    async function ambilBukuById(id) {
+        const snap = await getDoc(doc(db, "inventory", id));
+        return snap.exists() ? snap.data() : null;
+    }
+    
+    // ======================== FUNGSI PEMASUKAN (TRANSAKSI PEMINJAMAN) =========
+    async function ambilSemuaPemasukan() {
+        const q = query(collection(db, "pemasukan"), orderBy("tanggal_transaksi", "desc"));
+        const snap = await getDocs(q);
+        return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    }
+    async function tambahPemasukan(tanggal_transaksi, nama_barang, jumlah_masuk, keterangan, userPeminjam) {
+        await addDoc(collection(db, "pemasukan"), {
+            tanggal_transaksi, nama_barang, jumlah_masuk: Number(jumlah_masuk), keterangan, userPeminjam
         });
-        document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-        
-        document.querySelectorAll('.tab-button').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        document.querySelector(`.tab-button[onclick*='${tabName}']`).classList.add('active');
-
-        // Refresh data saat tab diubah
-        if (tabName === 'barang') {
-            loadInventoryData();
-        } else if (tabName === 'pemasukan') {
-            loadPemasukanData();
-            populatePemasukanItemSelect();
-        }
+    }
+    async function hapusPemasukan(id) {
+        await deleteDoc(doc(db, "pemasukan", id));
+    }
+    async function ambilPemasukanById(id) {
+        const snap = await getDoc(doc(db, "pemasukan", id));
+        return snap.exists() ? snap.data() : null;
     }
 
-    window.toggleForm = function(formId) {
-        document.getElementById(formId).classList.toggle('hidden');
+    // ======================== FUNGSI ANGGOTA (optional) =======================
+    const anggotaCol = collection(db, "anggota");
+    async function ambilSemuaAnggota() {
+        const snap = await getDocs(query(anggotaCol, orderBy("nama", "asc")));
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    }
+    async function tambahAnggota(nama, email, role) {
+        await addDoc(anggotaCol, { nama, email, role, createdAt: new Date().toISOString() });
+    }
+    async function hapusAnggota(id) {
+        await deleteDoc(doc(db, "anggota", id));
+    }
+    async function ubahAnggota(id, nama, email, role) {
+        await updateDoc(doc(db, "anggota", id), { nama, email, role });
     }
 
-    window.resetForm = function(formId) {
-        document.getElementById(formId).reset();
-        if (formId === 'inventory-form') {
-            document.getElementById('inventory-id').value = '';
-            document.getElementById('form-inventory').classList.add('hidden');
-        } else if (formId === 'pemasukan-form') {
-            document.getElementById('pemasukan-id').value = '';
-            document.getElementById('form-pemasukan').classList.add('hidden');
-        }
-    }
-
-    // --- INVENTORY (BARANG) FUNCTIONS ---
-
-    async function loadInventoryData() {
-        const inventoryList = await ambilDaftarInventory();
-        currentInventoryData = inventoryList; // Simpan data global
-        const tbody = document.getElementById('inventory-list');
-        tbody.innerHTML = '';
-        
-        inventoryList.forEach(item => {
-            const row = tbody.insertRow();
-            row.innerHTML = `
-                <td>${item.no}</td>
-                <td>${item.tanggal_masuk}</td>
-                <td>${item.item}</td>
-                <td>${item.jumlah}</td>
-                <td>${item.keterangan}</td>
-                <td>
-                    <button class="btn-kuning" onclick="editInventory('${item.id}')">Edit</button>
-                    <button class="btn-merah" onclick="deleteInventory('${item.id}')">Hapus</button>
-                </td>
-            `;
-        });
-        populatePemasukanItemSelect(); // Refresh pilihan di form Pemasukan
-    }
-
-    window.editInventory = async function(id) {
-        const data = await ambilInventory(id);
-        if (data) {
-            document.getElementById('inventory-id').value = id;
-            document.getElementById('no').value = data.no;
-            document.getElementById('tanggal_masuk').value = data.tanggal_masuk;
-            document.getElementById('item').value = data.item;
-            document.getElementById('jumlah').value = data.jumlah;
-            document.getElementById('keterangan').value = data.keterangan;
-            document.getElementById('form-inventory').classList.remove('hidden');
-        }
-    }
-
-    window.deleteInventory = async function(id) {
-        if (confirm('Yakin ingin menghapus barang ini?')) {
-            await hapusInventory(id);
-            loadInventoryData();
-        }
-    }
-
-    document.getElementById('inventory-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const id = document.getElementById('inventory-id').value;
-        const no = document.getElementById('no').value;
-        const tanggal_masuk = document.getElementById('tanggal_masuk').value;
-        const item = document.getElementById('item').value;
-        const jumlah = parseInt(document.getElementById('jumlah').value);
-        const keterangan = document.getElementById('keterangan').value;
-
-        if (no && tanggal_masuk && item && jumlah >= 0) {
-            if (id) {
-                // Edit
-                await ubahInventory(id, no, tanggal_masuk, item, jumlah, keterangan);
-            } else {
-                // Tambah
-                await tambahInventory(no, tanggal_masuk, item, jumlah, keterangan);
+    // ======================== USER LOGIN (collection users) ===================
+    const usersCol = collection(db, "users");
+    async function initUsersIfEmpty() {
+        const snap = await getDocs(usersCol);
+        if(snap.empty) {
+            await addDoc(usersCol, { username: "admin", password: "admin123", role: "admin", fullname: "Administrator", email: "admin@library.com" });
+            await addDoc(usersCol, { username: "siswa1", password: "siswa123", role: "siswa", fullname: "Ahmad Fauzi", email: "ahmad@student.com" });
+            await addDoc(usersCol, { username: "siswa2", password: "siswa123", role: "siswa", fullname: "Siti Nurhaliza", email: "siti@student.com" });
+            await addDoc(usersCol, { username: "siswa3", password: "siswa123", role: "siswa", fullname: "Budi Santoso", email: "budi@student.com" });
+            // tambah beberapa buku demo
+            const bukuDemo = [
+                { no: "B001", tanggal_masuk: "2025-01-10", item: "Pemrograman Web Modern", jumlah: 8, keterangan: "Buku teks" },
+                { no: "B002", tanggal_masuk: "2025-01-15", item: "Database Sistem", jumlah: 5, keterangan: "Edisi Revisi" },
+                { no: "B003", tanggal_masuk: "2025-02-01", item: "UI/UX Design", jumlah: 6, keterangan: "Best Seller" }
+            ];
+            for (const buku of bukuDemo) {
+                await tambahBuku(buku.no, buku.tanggal_masuk, buku.item, buku.jumlah, buku.keterangan);
             }
-            resetForm('inventory-form');
-            loadInventoryData();
-        } else {
-            alert('Semua kolom wajib diisi kecuali Keterangan. Stok harus >= 0.');
-        }
-    });
-
-
-    // --- PEMASUKAN (TRANSACTION) FUNCTIONS ---
-
-    function populatePemasukanItemSelect() {
-        const select = document.getElementById('pemasukan_item');
-        select.innerHTML = '<option value="">Pilih Barang</option>';
-        currentInventoryData.forEach(item => {
-            const option = document.createElement('option');
-            option.value = item.item; // Menggunakan Nama Barang sebagai value
-            option.textContent = item.item;
-            select.appendChild(option);
-        });
-    }
-
-    async function loadPemasukanData() {
-        const pemasukanList = await ambilDaftarPemasukan();
-        const tbody = document.getElementById('pemasukan-list');
-        tbody.innerHTML = '';
-        
-        pemasukanList.forEach(item => {
-            const row = tbody.insertRow();
-            row.innerHTML = `
-                <td>${item.tanggal_transaksi}</td>
-                <td>${item.nama_barang}</td>
-                <td>${item.jumlah_masuk}</td>
-                <td>${item.keterangan}</td>
-                <td>
-                    <button class="btn-kuning" onclick="editPemasukan('${item.id}')">Edit</button>
-                    <button class="btn-merah" onclick="deletePemasukan('${item.id}')">Hapus</button>
-                </td>
-            `;
-        });
-    }
-
-    window.editPemasukan = async function(id) {
-        const data = await ambilPemasukan(id);
-        if (data) {
-            document.getElementById('pemasukan-id').value = id;
-            document.getElementById('pemasukan_tanggal').value = data.tanggal_transaksi;
-            document.getElementById('pemasukan_item').value = data.nama_barang;
-            document.getElementById('pemasukan_jumlah').value = data.jumlah_masuk;
-            document.getElementById('pemasukan_keterangan').value = data.keterangan;
-            document.getElementById('form-pemasukan').classList.remove('hidden');
+            console.log("✅ Data default berhasil diinisialisasi");
         }
     }
-
-    window.deletePemasukan = async function(id) {
-        if (confirm('Yakin ingin menghapus data pemasukan ini?')) {
-            await hapusPemasukan(id);
-            // TODO: Tambahkan logika untuk mengurangi stok jika perlu
-            loadPemasukanData();
-        }
+    async function loginUser(username, password) {
+        const q = query(usersCol, where("username", "==", username), where("password", "==", password));
+        const snap = await getDocs(q);
+        if(!snap.empty) return { id: snap.docs[0].id, ...snap.docs[0].data() };
+        return null;
     }
 
-    document.getElementById('pemasukan-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const id = document.getElementById('pemasukan-id').value;
-        const tanggal_transaksi = document.getElementById('pemasukan_tanggal').value;
-        const nama_barang = document.getElementById('pemasukan_item').value;
-        const jumlah_masuk = parseInt(document.getElementById('pemasukan_jumlah').value);
-        const keterangan = document.getElementById('pemasukan_keterangan').value;
-
-        if (tanggal_transaksi && nama_barang && jumlah_masuk > 0) {
-            if (id) {
-                // Edit
-                await ubahPemasukan(id, tanggal_transaksi, nama_barang, jumlah_masuk, keterangan);
-            } else {
-                // Tambah
-                await tambahPemasukan(tanggal_transaksi, nama_barang, jumlah_masuk, keterangan);
-                
-                // Logika sederhana: Update stok barang (perlu fetch data barang)
-                const itemToUpdate = currentInventoryData.find(item => item.item === nama_barang);
-                if (itemToUpdate) {
-                    const newJumlah = itemToUpdate.jumlah + jumlah_masuk;
-                    await ubahInventory(itemToUpdate.id, itemToUpdate.no, itemToUpdate.tanggal_masuk, itemToUpdate.item, newJumlah, itemToUpdate.keterangan);
-                }
+    // ======================== STATE GLOBAL ==================================
+    let currentUser = null;
+    let currentMenu = "dashboard";
+    let dataBuku = [];
+    let dataPeminjaman = [];
+    let dataAnggota = [];
+    
+    const root = document.getElementById("appRoot");
+    
+    function showToast(msg, isError = false) {
+        const toast = document.createElement("div");
+        toast.className = "toast-message";
+        toast.style.background = isError ? "#b91c1c" : "#2c5f2d";
+        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+    
+    async function refreshData() {
+        if(!currentUser) return;
+        try {
+            dataBuku = await ambilSemuaBuku();
+            dataPeminjaman = await ambilSemuaPemasukan();
+            if(currentUser.role === "admin") {
+                dataAnggota = await ambilSemuaAnggota();
             }
-
-            resetForm('pemasukan-form');
-            loadPemasukanData();
-            loadInventoryData(); // Refresh data barang juga
-        } else {
-            alert('Semua kolom wajib diisi. Jumlah masuk harus > 0.');
+            renderApp();
+        } catch(e) { 
+            console.warn(e); 
+            showToast("Gagal memuat data, cek koneksi", true);
         }
-    });
-
-    // --- FITUR TAMBAHAN (PDF & WHATSAPP) ---
-
-    window.exportData = async function(type) {
-        const tableId = type === 'inventory' ? 'inventory-table' : 'pemasukan-table';
-        const title = type === 'inventory' ? 'Laporan Inventaris Barang' : 'Laporan Pemasukan Stok';
-        const filename = type === 'inventory' ? 'Inventaris_Barang.pdf' : 'Pemasukan_Stok.pdf';
-        
-        const table = document.getElementById(tableId);
-
-        // Kloning tabel dan hapus kolom Aksi sebelum konversi ke PDF
-        const tableClone = table.cloneNode(true);
-        const rows = tableClone.querySelectorAll('tr');
-        rows.forEach(row => {
-            const lastCell = row.lastElementChild;
-            if (lastCell) {
-                lastCell.remove();
-            }
-        });
-
-        // Membuat elemen div sementara untuk menampung tabel clone
-        const tempDiv = document.createElement('div');
-        tempDiv.appendChild(tableClone);
-        document.body.appendChild(tempDiv);
-        
-        html2canvas(tempDiv).then(canvas => {
-            const imgData = canvas.toDataURL('image/png');
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF('p', 'mm', 'a4');
-            const imgProps= pdf.getImageProperties(imgData);
-            const pdfWidth = pdf.internal.pageSize.getWidth();
-            const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
-
-            pdf.setFontSize(16);
-            pdf.text(title, 10, 10);
-            pdf.addImage(imgData, 'PNG', 10, 20, pdfWidth - 20, pdfHeight - 20);
-            pdf.save(filename);
-            
-            // Hapus elemen sementara
-            document.body.removeChild(tempDiv);
-        });
     }
-
-    window.shareData = function(type) {
-        let message = `*Laporan Data ${type === 'inventory' ? 'Inventaris Barang' : 'Pemasukan Stok'}*\n\n`;
-
-        if (type === 'inventory') {
-            currentInventoryData.forEach(item => {
-                message += `*Barang:* ${item.item}\n`;
-                message += `  - No: ${item.no}\n`;
-                message += `  - Tgl Masuk: ${item.tanggal_masuk}\n`;
-                message += `  - Stok: ${item.jumlah}\n`;
-                message += `  - Keterangan: ${item.keterangan}\n\n`;
+    
+    // Fungsi update stok
+    async function updateStokBuku(namaBuku, perubahan) {
+        const buku = dataBuku.find(b => b.item === namaBuku);
+        if(buku) {
+            const newStok = (buku.jumlah || 0) + perubahan;
+            if(newStok >= 0) {
+                await ubahBuku(buku.id, buku.no, buku.tanggal_masuk, buku.item, newStok, buku.keterangan);
+            }
+        }
+    }
+    
+    async function prosesPeminjaman(tanggal, namaBuku, jumlah, keterangan, peminjam) {
+        const bukuTarget = dataBuku.find(b => b.item === namaBuku);
+        if(!bukuTarget || bukuTarget.jumlah < jumlah) {
+            showToast(`Stok "${namaBuku}" tidak mencukupi! tersisa ${bukuTarget?.jumlah || 0}`, true);
+            return false;
+        }
+        await tambahPemasukan(tanggal, namaBuku, jumlah, keterangan, peminjam);
+        await updateStokBuku(namaBuku, -jumlah);
+        return true;
+    }
+    
+    async function prosesPengembalian(idPinjam, namaBuku, jumlah) {
+        await hapusPemasukan(idPinjam);
+        await updateStokBuku(namaBuku, jumlah);
+        showToast(`Buku "${namaBuku}" berhasil dikembalikan`);
+    }
+    
+    // ======================== RENDER UTAMA ===================================
+    function renderApp() {
+        if(!currentUser) {
+            renderLogin();
+            return;
+        }
+        
+        const isAdmin = currentUser.role === "admin";
+        root.innerHTML = `
+            <div>
+                <div class="navbar-custom">
+                    <div class="logo-area">
+                        <h1><i class="fas fa-book-open"></i> PustakaMerah</h1>
+                        <span>perpustakaan digital</span>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle" style="font-size:1.5rem; color:#b91c1c;"></i>
+                        <div><strong>${currentUser.fullname || currentUser.username}</strong><div class="badge-role" style="margin-top:4px;">${isAdmin ? "Admin" : "Siswa"}</div></div>
+                        <button class="btn-soft" id="logoutGlobalBtn"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+                    </div>
+                </div>
+                <div class="dashboard-layout">
+                    <div class="sidebar-nav">
+                        ${isAdmin ? `
+                            <div class="menu-item ${currentMenu === 'dashboard' ? 'active' : ''}" data-menu="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</div>
+                            <div class="menu-item ${currentMenu === 'buku' ? 'active' : ''}" data-menu="buku"><i class="fas fa-book"></i> Kelola Buku</div>
+                            <div class="menu-item ${currentMenu === 'peminjaman' ? 'active' : ''}" data-menu="peminjaman"><i class="fas fa-hand-holding-heart"></i> Semua Transaksi</div>
+                            <div class="menu-item ${currentMenu === 'anggota' ? 'active' : ''}" data-menu="anggota"><i class="fas fa-users"></i> Kelola Anggota</div>
+                        ` : `
+                            <div class="menu-item ${currentMenu === 'dashboard' ? 'active' : ''}" data-menu="dashboard"><i class="fas fa-home"></i> Beranda</div>
+                            <div class="menu-item ${currentMenu === 'pinjam' ? 'active' : ''}" data-menu="pinjam"><i class="fas fa-book-reader"></i> Pinjam Buku</div>
+                            <div class="menu-item ${currentMenu === 'riwayat' ? 'active' : ''}" data-menu="riwayat"><i class="fas fa-history"></i> Riwayat Saya</div>
+                            <div class="menu-item ${currentMenu === 'kembali' ? 'active' : ''}" data-menu="kembali"><i class="fas fa-undo-alt"></i> Kembalikan</div>
+                        `}
+                    </div>
+                    <div class="main-panel">
+                        <div class="glass-card" style="padding: 28px;">
+                            ${renderMainContent()}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.querySelectorAll(".menu-item").forEach(el => {
+            el.addEventListener("click", () => {
+                const menu = el.dataset.menu;
+                if(menu) { currentMenu = menu; refreshData(); }
             });
-        } else {
-            // Logika untuk data pemasukan (perlu di-fetch lagi jika tidak disimpan global)
-            // Untuk demo ini, saya ambil 5 data terakhir dari Inventory sebagai contoh
-            const recentItems = currentInventoryData.slice(0, 5);
-             recentItems.forEach(item => {
-                message += `*Barang Masuk:* ${item.item}\n`;
-                message += `  - Tgl: ${item.tanggal_masuk}\n`;
-                message += `  - Stok Tambah: (Asumsi 10)\n`; // Data Pemasukan tidak disimpan global
-                message += `  - Keterangan: ${item.keterangan}\n\n`;
+        });
+        document.getElementById("logoutGlobalBtn")?.addEventListener("click", () => {
+            currentUser = null;
+            renderApp();
+        });
+        attachEvents();
+    }
+    
+    function renderMainContent() {
+        const isAdmin = currentUser.role === "admin";
+        
+        if(currentMenu === "dashboard") {
+            const userTrans = isAdmin ? dataPeminjaman : dataPeminjaman.filter(p => p.userPeminjam === currentUser.username);
+            return `
+                <h2 style="color:#991b1b; margin-bottom: 6px;"><i class="fas fa-fire"></i> Dashboard</h2>
+                <p style="margin-bottom: 28px;">Selamat datang kembali, ${currentUser.fullname}!</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 20px;">
+                    <div class="stats-card"><i class="fas fa-book" style="font-size:2rem; color:#b91c1c;"></i><h3 style="margin:10px 0">${dataBuku.length}</h3><p>Total Buku</p></div>
+                    <div class="stats-card"><i class="fas fa-exchange-alt"></i><h3>${userTrans.length}</h3><p>${isAdmin ? "Transaksi" : "Peminjaman Aktif"}</p></div>
+                    ${isAdmin ? `<div class="stats-card"><i class="fas fa-users"></i><h3>${dataAnggota.length}</h3><p>Anggota</p></div>` : ''}
+                </div>
+                <div style="margin-top: 28px; background:#fef2f2; border-radius: 1.5rem; padding: 16px;">
+                    <i class="fas fa-info-circle"></i> <strong>Tips:</strong> ${isAdmin ? "Gunakan menu sebelah kiri untuk mengelola data buku & transaksi." : "Silakan pinjam buku favoritmu di menu Pinjam Buku."}
+                </div>
+            `;
+        }
+        else if(currentMenu === "buku" && isAdmin) {
+            return `
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 24px;">
+                    <h3><i class="fas fa-book"></i> Daftar Buku</h3>
+                    <button class="btn-primary" id="tambahBukuBtn"><i class="fas fa-plus"></i> Tambah Buku</button>
+                </div>
+                <div class="table-container"><table class="data-table"><thead><tr><th>No</th><th>Tgl Masuk</th><th>Judul</th><th>Stok</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="bukuTableBody"></tbody></table></div>
+            `;
+        }
+        else if(currentMenu === "peminjaman" && isAdmin) {
+            return `<h3><i class="fas fa-list"></i> Semua Transaksi Peminjaman</h3><div class="table-container"><table class="data-table"><thead><tr><th>Tanggal</th><th>Buku</th><th>Jumlah</th><th>Peminjam</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="transaksiAdminBody"></tbody></table></div>`;
+        }
+        else if(currentMenu === "anggota" && isAdmin) {
+            return `<div style="display: flex; justify-content: space-between;"><h3><i class="fas fa-user-plus"></i> Kelola Anggota</h3><button class="btn-primary" id="tambahAnggotaBtn"><i class="fas fa-user-plus"></i> Tambah Anggota</button></div><div class="table-container" style="margin-top:20px;"><table class="data-table"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Aksi</th></tr></thead><tbody id="anggotaTableBody"></tbody></table></div>`;
+        }
+        else if(currentMenu === "pinjam" && !isAdmin) {
+            const bukuTersedia = dataBuku.filter(b => b.jumlah > 0);
+            return `
+                <h3><i class="fas fa-book-reader"></i> Form Peminjaman Buku</h3>
+                <div style="max-width:500px; margin-top:20px;">
+                    <div class="form-group" style="margin-bottom:15px;"><label>Tanggal Pinjam</label><input type="date" id="tglPinjamSiswa" class="form-input" value="${new Date().toISOString().slice(0,10)}"></div>
+                    <div class="form-group" style="margin-bottom:15px;"><label>Pilih Buku</label><select id="selectBukuSiswa" class="form-input">${bukuTersedia.map(b => `<option value="${b.item}">${b.item} (Stok: ${b.jumlah})</option>`).join('')}</select></div>
+                    <div class="form-group" style="margin-bottom:15px;"><label>Jumlah</label><input type="number" id="jumlahPinjamSiswa" class="form-input" value="1" min="1"></div>
+                    <div class="form-group" style="margin-bottom:20px;"><label>Keterangan</label><input type="text" id="ketPinjamSiswa" class="form-input" placeholder="Opsional"></div>
+                    <button class="btn-primary" id="submitPinjamBtn"><i class="fas fa-check"></i> Pinjam Sekarang</button>
+                </div>
+                <hr style="margin: 30px 0; border-color:#ffe0e0;">
+                <h4>Koleksi Buku Tersedia</h4>
+                <div class="table-container"><table class="data-table"><thead><tr><th>Judul Buku</th><th>Stok</th></tr></thead><tbody>${bukuTersedia.map(b => `<tr><td>${b.item}</td><td>${b.jumlah}</td></tr>`).join('')}</tbody></table></div>
+            `;
+        }
+        else if(currentMenu === "riwayat" && !isAdmin) {
+            const riwayat = dataPeminjaman.filter(p => p.userPeminjam === currentUser.username);
+            return `<h3><i class="fas fa-history"></i> Riwayat Peminjaman Saya</h3><div class="table-container"><table class="data-table"><thead><tr><th>Tanggal</th><th>Buku</th><th>Jumlah</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>${riwayat.map(p => `<tr><td>${p.tanggal_transaksi}</td><td>${p.nama_barang}</td><td>${p.jumlah_masuk}</td><td><span class="badge-role">Selesai</span></td><td>${p.keterangan || '-'}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada riwayat peminjaman</td></tr>'}</tbody></table></div>`;
+        }
+        else if(currentMenu === "kembali" && !isAdmin) {
+            const pinjamanAktif = dataPeminjaman.filter(p => p.userPeminjam === currentUser.username);
+            return `<h3><i class="fas fa-undo-alt"></i> Pengembalian Buku</h3><div class="table-container"><table class="data-table"><thead><tr><th>Tanggal Pinjam</th><th>Buku</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody id="kembaliTableBody"></tbody></table></div>`;
+        }
+        return `<div>Konten tidak ditemukan</div>`;
+    }
+    
+    async function attachEvents() {
+        const isAdmin = currentUser.role === "admin";
+        // BUKU admin
+        if(currentMenu === "buku" && isAdmin) {
+            const tbody = document.getElementById("bukuTableBody");
+            if(tbody) {
+                tbody.innerHTML = dataBuku.map(b => `
+                    <tr><td>${b.no || '-'}</td><td>${b.tanggal_masuk}</td><td>${b.item}</td><td>${b.jumlah}</td><td>${b.keterangan || ''}</td>
+                    <td><button class="btn-soft editBukuBtn" data-id="${b.id}">Edit</button> <button class="btn-outline hapusBukuBtn" data-id="${b.id}">Hapus</button></td></tr>
+                `).join('');
+                document.querySelectorAll(".editBukuBtn").forEach(btn => btn.addEventListener("click", () => openBukuModal(btn.dataset.id)));
+                document.querySelectorAll(".hapusBukuBtn").forEach(btn => btn.addEventListener("click", async () => { if(confirm("Yakin hapus buku?")){ await hapusBuku(btn.dataset.id); refreshData(); showToast("Buku terhapus"); } }));
+            }
+            document.getElementById("tambahBukuBtn")?.addEventListener("click", () => openBukuModal(null));
+        }
+        // Transaksi admin
+        if(currentMenu === "peminjaman" && isAdmin) {
+            const tbody = document.getElementById("transaksiAdminBody");
+            if(tbody) {
+                tbody.innerHTML = dataPeminjaman.map(p => `
+                    <tr><td>${p.tanggal_transaksi}</td><td>${p.nama_barang}</td><td>${p.jumlah_masuk}</td><td>${p.userPeminjam}</td><td>${p.keterangan || '-'}</td>
+                    <td><button class="btn-outline hapusTransaksiBtn" data-id="${p.id}" data-buku="${p.nama_barang}" data-jml="${p.jumlah_masuk}">Hapus</button></td></tr>
+                `).join('');
+                document.querySelectorAll(".hapusTransaksiBtn").forEach(btn => btn.addEventListener("click", async () => {
+                    if(confirm("Hapus transaksi & kembalikan stok?")){
+                        await updateStokBuku(btn.dataset.buku, parseInt(btn.dataset.jml));
+                        await hapusPemasukan(btn.dataset.id);
+                        refreshData();
+                        showToast("Transaksi dihapus, stok diperbarui");
+                    }
+                }));
+            }
+        }
+        // Anggota admin
+        if(currentMenu === "anggota" && isAdmin) {
+            const tbody = document.getElementById("anggotaTableBody");
+            if(tbody) {
+                tbody.innerHTML = dataAnggota.map(a => `<tr><td>${a.nama}</td><td>${a.email}</td><td>${a.role}</td><td><button class="btn-soft editAnggotaBtn" data-id="${a.id}">Edit</button> <button class="btn-outline hapusAnggotaBtn" data-id="${a.id}">Hapus</button></td></tr>`).join('');
+                document.querySelectorAll(".editAnggotaBtn").forEach(btn => btn.addEventListener("click", () => openAnggotaModal(btn.dataset.id)));
+                document.querySelectorAll(".hapusAnggotaBtn").forEach(btn => btn.addEventListener("click", async () => { if(confirm("Hapus anggota?")){ await hapusAnggota(btn.dataset.id); refreshData(); } }));
+            }
+            document.getElementById("tambahAnggotaBtn")?.addEventListener("click", () => openAnggotaModal(null));
+        }
+        // SISWA: Pinjam
+        if(currentMenu === "pinjam" && !isAdmin) {
+            document.getElementById("submitPinjamBtn")?.addEventListener("click", async () => {
+                const tgl = document.getElementById("tglPinjamSiswa").value;
+                const buku = document.getElementById("selectBukuSiswa").value;
+                const jml = parseInt(document.getElementById("jumlahPinjamSiswa").value);
+                const ket = document.getElementById("ketPinjamSiswa").value;
+                if(!buku || jml<1) { showToast("Pilih buku dan jumlah valid", true); return; }
+                const success = await prosesPeminjaman(tgl, buku, jml, ket, currentUser.username);
+                if(success) { showToast(`Berhasil meminjam ${jml} "${buku}"`); refreshData(); }
             });
         }
-
-        const encodedMessage = encodeURIComponent(message);
-        const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
-        window.open(whatsappUrl, '_blank');
+        // SISWA: Kembalikan
+        if(currentMenu === "kembali" && !isAdmin) {
+            const pinjamanAktif = dataPeminjaman.filter(p => p.userPeminjam === currentUser.username);
+            const tbody = document.getElementById("kembaliTableBody");
+            if(tbody) {
+                tbody.innerHTML = pinjamanAktif.map(p => `<tr><td>${p.tanggal_transaksi}</td><td>${p.nama_barang}</td><td>${p.jumlah_masuk}</td><td><button class="btn-primary kembalikanBtn" data-id="${p.id}" data-buku="${p.nama_barang}" data-jml="${p.jumlah_masuk}">Kembalikan</button></td></tr>`).join('');
+                document.querySelectorAll(".kembalikanBtn").forEach(btn => btn.addEventListener("click", async () => {
+                    if(confirm("Kembalikan buku ini?")){
+                        await prosesPengembalian(btn.dataset.id, btn.dataset.buku, parseInt(btn.dataset.jml));
+                        refreshData();
+                    }
+                }));
+            }
+        }
     }
-
-    // --- INITIAL LOAD ---
-    // Load data saat halaman pertama kali dimuat
-    window.addEventListener('load', () => {
-        showTab('barang'); // Default view
-    });
-
+    
+    // Modal Buku
+    async function openBukuModal(id) {
+        const buku = id ? await ambilBukuById(id) : null;
+        const html = `<div class="modal-mask" id="globalModal"><div class="modal-container"><h3 style="margin-bottom:16px;">${id ? "✏️ Edit Buku" : "📚 Tambah Buku"}</h3>
+            <input id="noBukuInput" class="form-input" placeholder="Nomor Buku" value="${buku?.no || ''}">
+            <input id="tglBukuInput" class="form-input" placeholder="Tanggal Masuk (YYYY-MM-DD)" value="${buku?.tanggal_masuk || ''}">
+            <input id="judulBukuInput" class="form-input" placeholder="Judul Buku" value="${buku?.item || ''}">
+            <input id="stokBukuInput" class="form-input" type="number" placeholder="Stok" value="${buku?.jumlah || 0}">
+            <input id="ketBukuInput" class="form-input" placeholder="Keterangan" value="${buku?.keterangan || ''}">
+            <div style="display:flex; gap:12px; margin-top:24px;"><button class="btn-primary" id="saveModalBtn">Simpan</button><button class="btn-outline" id="closeModalBtn">Batal</button></div>
+        </div></div>`;
+        document.body.insertAdjacentHTML("beforeend", html);
+        document.getElementById("closeModalBtn").onclick = () => document.getElementById("globalModal")?.remove();
+        document.getElementById("saveModalBtn").onclick = async () => {
+            const no = document.getElementById("noBukuInput").value, tgl = document.getElementById("tglBukuInput").value, item = document.getElementById("judulBukuInput").value, jml = parseInt(document.getElementById("stokBukuInput").value), ket = document.getElementById("ketBukuInput").value;
+            if(!item) { showToast("Judul buku wajib diisi", true); return; }
+            if(id) await ubahBuku(id, no, tgl, item, jml, ket);
+            else await tambahBuku(no, tgl, item, jml, ket);
+            document.getElementById("globalModal")?.remove();
+            refreshData();
+            showToast(id ? "Buku diperbarui" : "Buku ditambahkan");
+        };
+    }
+    
+    async function openAnggotaModal(id) {
+        const anggota = id ? dataAnggota.find(a => a.id === id) : null;
+        const html = `<div class="modal-mask" id="globalModal"><div class="modal-container"><h3>${id ? "Edit Anggota" : "Tambah Anggota"}</h3>
+            <input id="namaAnggotaModal" class="form-input" placeholder="Nama" value="${anggota?.nama || ''}">
+            <input id="emailAnggotaModal" class="form-input" placeholder="Email" value="${anggota?.email || ''}">
+            <select id="roleAnggotaModal" class="form-input"><option value="siswa">Siswa</option><option value="admin">Admin</option></select>
+            <div style="display:flex; gap:12px; margin-top:20px;"><button class="btn-primary" id="saveAnggotaModalBtn">Simpan</button><button class="btn-outline" id="closeAnggotaModalBtn">Batal</button></div>
+        </div></div>`;
+        document.body.insertAdjacentHTML("beforeend", html);
+        document.getElementById("closeAnggotaModalBtn").onclick = () => document.getElementById("globalModal")?.remove();
+        document.getElementById("saveAnggotaModalBtn").onclick = async () => {
+            const nama = document.getElementById("namaAnggotaModal").value, email = document.getElementById("emailAnggotaModal").value, role = document.getElementById("roleAnggotaModal").value;
+            if(id) await ubahAnggota(id, nama, email, role);
+            else await tambahAnggota(nama, email, role);
+            document.getElementById("globalModal")?.remove();
+            refreshData();
+        };
+    }
+    
+    function renderLogin() {
+        root.innerHTML = `
+            <div class="glass-card" style="max-width: 480px; margin: 60px auto; padding: 40px 32px; text-align: center;">
+                <i class="fas fa-book" style="font-size: 3rem; color:#b91c1c; margin-bottom: 12px;"></i>
+                <h2 style="color:#991b1b;">PustakaMerah</h2>
+                <p style="margin-bottom: 28px;">Login Perpustakaan Digital</p>
+                <div class="input-group" style="margin-bottom: 20px; text-align: left;"><label>Username</label><input id="userLogin" class="form-input" placeholder="admin / siswa1"></div>
+                <div class="input-group" style="margin-bottom: 20px; text-align: left;"><label>Password</label><input id="passLogin" type="password" class="form-input" placeholder="******"></div>
+                <button class="btn-primary" id="loginActionBtn" style="width:100%;"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+                <div style="margin-top: 20px; background:#fef2f2; padding: 12px; border-radius: 20px; font-size:0.75rem;">
+                    <strong>🧪 Akun Demo:</strong><br> Admin: admin / admin123 &nbsp;|&nbsp; Siswa: siswa1 / siswa123
+                </div>
+            </div>
+        `;
+        document.getElementById("loginActionBtn")?.addEventListener("click", async () => {
+            const user = document.getElementById("userLogin").value.trim();
+            const pass = document.getElementById("passLogin").value;
+            const logged = await loginUser(user, pass);
+            if(logged) { currentUser = { username: logged.username, role: logged.role, fullname: logged.fullname || logged.username }; refreshData(); showToast(`Selamat datang, ${currentUser.fullname}`); }
+            else showToast("Username atau password salah", true);
+        });
+    }
+    
+    await initUsersIfEmpty();
+    renderApp();
 </script>
-<p class="text-center text-body-secondary">&copy; SMK PLUS INSAN CEMERLANG 2025
-        # PT.KAF GROUP INDONESIA
-        # KAF FRAID CHIKEN </p>
 </body>
 </html>
